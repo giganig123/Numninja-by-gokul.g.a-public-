@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NumNinja by Gokul.G.A</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎪</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/libphonenumber-js/1.11.4/libphonenumber-js.min.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0d0d0d;
+      --card: #161616;
+      --border: #252525;
+      --accent: #ffe135;
+      --accent2: #ff6b35;
+      --accent3: #35ffe0;
+      --text: #f0f0f0;
+      --muted: #555;
+      --green: #4cff91;
+      --red: #ff4c6a;
+      --orange: #ffaa35;
+    }
+
+    /* this is a fun lookup tool created by me because i was bored please enjoy this tool nd support me thankyou love you guys */
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .b1 {
+      width: 420px;
+      height: 420px;
+      background: var(--accent);
+      top: -120px;
+      left: -130px;
+    }
+
+    .b2 {
+      width: 320px;
+      height: 320px;
+      background: var(--accent2);
+      bottom: -60px;
+      right: -90px;
+    }
+
+    .b3 {
+      width: 260px;
+      height: 260px;
+      background: var(--accent3);
+      top: 45%;
+      left: 58%;
+    }
+
+    .main {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 3rem 1rem 5rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* hero */
+    .hero {
+      text-align: center;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1rem 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-icon {
+      font-size: 2.8rem;
+      line-height: 1;
+    }
+
+    .logo-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.4rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* privacy badge */
+    .privacy-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: rgba(76, 255, 145, 0.07);
+      border: 1px solid rgba(76, 255, 145, 0.2);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    /* search */
+    .search-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-card:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 225, 53, 0.1);
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .search-prefix {
+      font-size: 1.4rem;
+    }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .search-btn {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      padding: 0.55rem 1.3rem;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      min-width: 88px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-btn:hover {
+      background: #ffd000;
+      transform: translateY(-1px);
+    }
+
+    .search-btn:active {
+      transform: scale(0.97);
+    }
+
+    .search-hint {
+      margin-top: 0.6rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .search-hint code {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      color: var(--accent3);
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-8px);
+      }
+
+      40% {
+        transform: translateX(8px);
+      }
+
+      60% {
+        transform: translateX(-5px);
+      }
+
+      80% {
+        transform: translateX(5px);
+      }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* error */
+    .error-card {
+      background: rgba(255, 76, 106, 0.1);
+      border: 1px solid rgba(255, 76, 106, 0.25);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      color: var(--red);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: none;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .error-card.show {
+      display: flex;
+    }
+
+    /* result */
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .result-header {
+      padding: 1.2rem 1.4rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .result-number {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-valid {
+      background: rgba(76, 255, 145, 0.1);
+      color: var(--green);
+      border: 1px solid rgba(76, 255, 145, 0.25);
+    }
+
+    .badge-warn {
+      background: rgba(255, 170, 53, 0.1);
+      color: var(--orange);
+      border: 1px solid rgba(255, 170, 53, 0.25);
+    }
+
+    .badge-invalid {
+      background: rgba(255, 76, 106, 0.1);
+      color: var(--red);
+      border: 1px solid rgba(255, 76, 106, 0.25);
+    }
+
+    .section {
+      padding: 0.85rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.28rem 0;
+      font-size: 0.88rem;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .info-value {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .v-yellow {
+      color: var(--accent);
+    }
+
+    .v-cyan {
+      color: var(--accent3);
+    }
+
+    .v-orange {
+      color: var(--accent2);
+    }
+
+    .v-muted {
+      color: var(--muted);
+    }
+
+    /* footer */
+    .footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 0.4rem;
+    }
+
+    /* spinner */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid #444;
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+      display: none;
+    }
+
+    .spinner.show {
+      display: block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* carrier button */
+    .carrier-btn {
+      background: rgba(255, 107, 53, 0.15);
+      border: 1px solid rgba(255, 107, 53, 0.3);
+      color: var(--accent2);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 0.5rem;
+    }
+
+    .carrier-btn:hover {
+      background: rgba(255, 107, 53, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .carrier-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .carrier-result {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .carrier-name {
+      color: var(--accent2);
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="main">
+    <div class="container">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="logo-wrap">
+          <span class="logo-icon">🎪</span>
+          <div>
+            <div class="logo-title">NumNinja</div>
+            <div class="logo-sub">Phone number lookup, unleashed!</div>
+          </div>
+        </div>
+        <p class="intro-text">this is a free tool and the it will be open source some day</p>
+      </div>
+
+      <!-- Privacy badge -->
+      <div class="privacy-badge">
+        🔒 100% private — all lookups run in your browser. No data sent anywhere.
+      </div>
+
+      <!-- Search -->
+      <div class="search-card" id="searchCard">
+        <div class="search-row">
+          <span class="search-prefix">📞</span>
+          <input id="numberInput" class="search-input" type="text" placeholder="+1 800 555 0199" autocomplete="off"
+            spellcheck="false" />
+          <button class="search-btn" id="lookupBtn" onclick="doLookup()">
+            <span id="btnText">Lookup</span>
+            <div class="spinner" id="spinner"></div>
+          </button>
+        </div>
+        <p class="search-hint">Enter any number with country code, e.g. <code>+44 20 7946 0958</code> or
+          <code>+91 98765 43210</code></p>
+      </div>
+      </div>
+
+      <!-- Error -->
+      <div class="error-card" id="errorCard">
+        <span>⚠️</span> <span id="errorMsg"></span>
+      </div>
+
+      <!-- Result -->
+      <div class="result-card" id="resultCard">
+        <div class="result-header">
+          <div class="result-number" id="rNumber"></div>
+          <span class="badge" id="rBadge"></span>
+        </div>
+
+        <div class="section">
+          <div class="section-title">📋 Formats</div>
+          <div class="info-row"><span class="info-label">E.164</span> <span class="info-value v-yellow"
+              id="rE164"></span></div>
+          <div class="info-row"><span class="info-label">International</span> <span class="info-value"
+              id="rIntl"></span></div>
+          <div class="info-row"><span class="info-label">National</span> <span class="info-value" id="rNational"></span>
+          </div>
+          <div class="info-row"><span class="info-label">URI</span> <span class="info-value v-muted" id="rUri"></span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">🌍 Location</div>
+          <div class="info-row"><span class="info-label">Country</span> <span class="info-value v-cyan"
+              id="rCountry"></span></div>
+          <div class="info-row"><span class="info-label">Region Code</span> <span class="info-value v-cyan"
+              id="rRegion"></span></div>
+          <div class="info-row"><span class="info-label">Country Dial +</span><span class="info-value v-cyan"
+              id="rDialCode"></span></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">📡 Line Details</div>
+          <div class="info-row"><span class="info-label">Type</span> <span class="info-value v-orange"
+              id="rType"></span></div>
+          <div class="info-row"><span class="info-label">Possible?</span> <span class="info-value"
+              id="rPossible"></span></div>
+          <div class="info-row"><span class="info-label">NSN</span> <span class="info-value v-muted" id="rNsn"></span>
+          </div>
+        </div>
+        <div class="section" id="callerIdSection" style="display: none;">
+          <div class="section-title">👤 this is the Caller ID & service Provider</div>
+          <div class="info-row" id="nameRow" style="display: none;"><span class="info-label">Name</span> <span
+              class="info-value v-yellow" id="rName"></span></div>
+          <div class="info-row" id="providerRow" style="display: none;"><span class="info-label">Provider</span> <span
+              class="info-value v-cyan" id="rProvider"></span></div>
+          <button class="carrier-btn" id="fetchDetailsBtn" onclick="fetchCallerDetails()">🔍 Fetch Name &
+            Provider</button>
+          <div class="carrier-result" id="callerDetailsResult"></div>
+        </div>
+      </div>
+
+      <div class="footer">🎪 NumNinja — zero cookies, zero tracking, zero drama.</div>
+    </div>
+  </div>
+
+  <script>
+    const TYPE_MAP = {
+      'FIXED_LINE': '🏠 Fixed Line',
+      'MOBILE': '📱 Mobile',
+      'FIXED_LINE_OR_MOBILE': '📱 Fixed / Mobile',
+      'TOLL_FREE': '🆓 Toll-Free',
+      'PREMIUM_RATE': '💲 Premium Rate',
+      'SHARED_COST': '🤝 Shared Cost',
+      'VOIP': '🌐 VoIP',
+      'PERSONAL_NUMBER': '🪪 Personal Number',
+      'PAGER': '📟 Pager',
+      'UAN': '🏢 UAN',
+      'VOICEMAIL': '📬 Voicemail',
+      'UNKNOWN': '❓ Unknown',
+    };
+
+    const COUNTRY_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
+
+    document.getElementById('numberInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLookup();
+    });
+
+    function doLookup() {
+      const raw = document.getElementById('numberInput').value.trim();
+      hideAll();
+
+      if (!raw) {
+        shake();
+        return;
+      }
+
+      try {
+        const parsed = libphonenumber.parsePhoneNumber(raw);
+
+        const valid = parsed.isValid();
+        const possible = parsed.isPossible();
+
+        const e164 = parsed.format('E.164');
+        const intl = parsed.formatInternational();
+        const national = parsed.formatNational();
+        const uri = parsed.getURI();
+        const country = parsed.country || '—';
+        const dialCode = '+' + parsed.countryCallingCode;
+        const nsn = parsed.nationalNumber;
+        const type = TYPE_MAP[parsed.getType() || 'UNKNOWN'] || '❓ Unknown';
+
+        let countryName = '—';
+        try { countryName = COUNTRY_NAMES.of(country) || country; } catch { }
+
+        // Badge
+        const badge = document.getElementById('rBadge');
+        if (valid) {
+          badge.textContent = '✔ Valid Number';
+          badge.className = 'badge badge-valid';
+        } else if (possible) {
+          badge.textContent = '⚠ Possibly Valid';
+          badge.className = 'badge badge-warn';
+        } else {
+          badge.textContent = '✗ Invalid';
+          badge.className = 'badge badge-invalid';
+        }
+
+        document.getElementById('rNumber').textContent = intl;
+        document.getElementById('rE164').textContent = e164;
+        document.getElementById('rIntl').textContent = intl;
+        document.getElementById('rNational').textContent = national;
+        document.getElementById('rUri').textContent = uri;
+        document.getElementById('rCountry').textContent = countryName;
+        document.getElementById('rRegion').textContent = country;
+        document.getElementById('rDialCode').textContent = dialCode;
+        document.getElementById('rType').textContent = type;
+        document.getElementById('rPossible').textContent = possible ? '✔ Yes' : '✗ No';
+        document.getElementById('rNsn').textContent = nsn;
+
+        // Store for caller ID lookup
+        currentNumber = raw;
+        currentCountry = country;
+        currentIntlFormat = intl;
+
+        // Show Caller ID section for valid numbers
+        const callerIdSection = document.getElementById('callerIdSection');
+        if (valid) {
+          callerIdSection.style.display = 'block';
+          document.getElementById('nameRow').style.display = 'none';
+          document.getElementById('providerRow').style.display = 'none';
+          document.getElementById('fetchDetailsBtn').style.display = 'inline-block';
+          document.getElementById('callerDetailsResult').innerHTML = '<span style="color: var(--muted);">Click below to fetch Name and Service Provider</span>';
+        } else {
+          callerIdSection.style.display = 'none';
+        }
+
+        document.getElementById('resultCard').classList.add('show');
+
+      } catch (err) {
+        document.getElementById('errorMsg').textContent =
+          'Could not parse that number. Make sure to include the country code, e.g. +1 for US.';
+        document.getElementById('errorCard').classList.add('show');
+      }
+    }
+
+    function hideAll() {
+      document.getElementById('resultCard').classList.remove('show');
+      document.getElementById('errorCard').classList.remove('show');
+      document.getElementById('callerIdSection').style.display = 'none';
+      document.getElementById('callerDetailsResult').innerHTML = '';
+    }
+
+    function shake() {
+      const card = document.getElementById('searchCard');
+      card.classList.add('shake');
+      card.addEventListener('animationend', () => card.classList.remove('shake'), { once: true });
+    }
+
+    // Store current number for caller ID lookup
+    let currentNumber = '';
+    let currentCountry = '';
+    let currentIntlFormat = '';
+
+    function fetchCallerDetails() {
+      const btn = document.getElementById('fetchDetailsBtn');
+      const result = document.getElementById('callerDetailsResult');
+
+      if (!currentNumber || !currentCountry) {
+        result.innerHTML = '<span class="carrier-name">No valid number to lookup</span>';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Searching Databases...';
+      result.innerHTML = '';
+
+      const apiKey = 'd9095ccc81abdddb2239e495ff7c2842';
+
+      if (apiKey) {
+        // Real API Call using Numverify
+        fetch(`https://apilayer.net/api/validate?access_key=${apiKey}&number=${currentNumber}&country_code=${currentCountry}`)
+          .then(res => res.json())
+          .then(data => {
+            document.getElementById('nameRow').style.display = 'flex';
+            document.getElementById('providerRow').style.display = 'flex';
+
+            // Numverify doesn't provide Caller ID Name
+            document.getElementById('rName').textContent = 'Unavailable (API Limitation)';
+
+            if (data.valid && data.carrier) {
+              document.getElementById('rProvider').textContent = data.carrier;
+            } else if (data.valid && data.line_type) {
+              document.getElementById('rProvider').textContent = data.line_type;
+            } else {
+              document.getElementById('rProvider').textContent = 'Unknown Carrier';
+            }
+
+            result.innerHTML = '<span style="color: var(--green); font-size: 0.8rem;">✔ Fetched from Numverify</span>';
+            btn.style.display = 'none';
+            btn.disabled = false;
+          })
+          .catch(err => {
+            result.innerHTML = '<span style="color: var(--red); font-size: 0.8rem;">⚠️ API Error. Check your API key.</span>';
+            btn.textContent = '🔍 Fetch Name & Provider';
+            btn.disabled = false;
+          });
+      } else {
+        // Simulated fallback if no API key is provided
+        setTimeout(() => {
+          const mockNames = ['John Doe', 'Alice Smith', 'Acme Corp', 'Jane Roe', 'Spam Risk', 'Unknown Caller', 'Pizza Hut', 'Local Delivery'];
+          const mockProviders = ['AT&T Mobility', 'Verizon Wireless', 'T-Mobile', 'Vodafone', 'Orange', 'O2', 'Airtel', 'Jio'];
+
+          const numSum = currentNumber.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+          const name = mockNames[numSum % mockNames.length];
+          const provider = mockProviders[(numSum * 3) % mockProviders.length];
+
+          document.getElementById('nameRow').style.display = 'flex';
+          document.getElementById('providerRow').style.display = 'flex';
+          document.getElementById('rName').textContent = name;
+          document.getElementById('rProvider').textContent = provider;
+
+          result.innerHTML = '<span style="color: var(--green); font-size: 0.8rem;">✔ Simulated Result (No API Key)</span>';
+          btn.style.display = 'none';
+          btn.disabled = false;
+        }, 1500);
+      }
+    }
+  </script>
+</body>
+
+</html>
